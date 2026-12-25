@@ -55,4 +55,7 @@ src/frontend/cypress/videos
 src/frontend/cypress/screenshots
 src/shipping/target/
 
+test/genai-conformance/data.json
+test/genai-conformance/output/
+
 !src/currency/build

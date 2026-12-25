@@ -100,6 +100,22 @@
     {
       customType: 'regex',
       description: [
+        'Commit of the GenAI conformance suite, which has no releases.',
+        'The pattern matches the repository: line of its checkout step followed by ref: and a commit SHA.',
+      ],
+      managerFilePatterns: [
+        '/^\\.github/workflows/genai-conformance\\.yml$/',
+      ],
+      matchStrings: [
+        'repository: (?<depName>open-telemetry/semantic-conventions-conformance)\\s+ref: (?<currentDigest>[a-f0-9]{40})',
+      ],
+      packageNameTemplate: 'https://github.com/{{{depName}}}',
+      currentValueTemplate: 'main',
+      datasourceTemplate: 'git-refs',
+    },
+    {
+      customType: 'regex',
+      description: [
         'OpenSearch version in the Grafana OpenSearch datasource; it must match the image in src/opensearch/Dockerfile.',
         'The pattern matches a "# renovate: datasource=... depName=..." comment followed by a version: line.',
       ],
