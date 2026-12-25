@@ -1,0 +1,83 @@
+# Copyright The OpenTelemetry Authors
+# SPDX-License-Identifier: Apache-2.0
+name: GenAI Conformance
+
+# Shows what a pull request changes in the telemetry of the agent and the MCP
+# server, and in what the GenAI conformance suite finds in it. Findings never
+# fail this workflow. It fails when the run itself breaks.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/agent/**'
+      - 'src/mcp/**'
+      - 'src/shared/**'
+      - 'src/flagd/demo.flagd.json'
+      - 'test/genai-conformance/**'
+      - '.github/workflows/genai-conformance.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  genai-conformance:
+    name: Compare findings
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OTEL_CONFORMANCE_SCENARIO_TIMEOUT: 300  # seconds, so the log names a run that hangs
+    defaults:
+      run:
+        shell: bash  # sets pipefail
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 2  # the pull request merged into its base, and that base
+          persist-credentials: false
+
+      - name: Checkout conformance suite
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: open-telemetry/semantic-conventions-conformance
+          ref: 7b1cf7b63883ce6fef693fce0ad70a393bf9151b
+          path: suite
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+        with:
+          version: '0.13.7'
+          enable-cache: false  # leaves the cache space to the image builds
+
+      - name: Install Weaver
+        working-directory: suite
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/install-weaver.sh
+
+      # grep keeps the raw findings out of the log. The last step lists each one once.
+      - name: Run on the base
+        run: |
+          git worktree add base HEAD^1
+          # A base from before this check gets the copy of the pull request.
+          [ -d base/test/genai-conformance ] || cp -r test/genai-conformance base/test/
+          uv run --locked --project suite/tools/gen-ai/runner \
+            otel-conformance base/test/genai-conformance --report-only | grep -Ev "Violations:$|^  - \[|^'$"
+
+      # The last two steps also follow a failed run, to show what is missing.
+      - name: Run on the pull request
+        if: ${{ !cancelled() }}
+        run: |
+          uv run --locked --project suite/tools/gen-ai/runner \
+            otel-conformance test/genai-conformance --report-only | grep -Ev "Violations:$|^  - \[|^'$"
+
+      - name: Compare
+        if: ${{ !cancelled() }}
+        run: |
+          python3 test/genai-conformance/compare.py base/test/genai-conformance test/genai-conformance \
+            | tee "$GITHUB_STEP_SUMMARY"
