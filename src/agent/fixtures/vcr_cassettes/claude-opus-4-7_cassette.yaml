@@ -9,7 +9,7 @@ interactions:
     uri: https://vcr.local/
   response:
     body:
-      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "message": {"content": "I''ll fetch the list of all available products for you.", "role": "assistant", "tool_calls": [{"function": {"arguments": "{}", "name": "list_products"}, "id": "tooluse_04UDMefto7ItLbtUrmIdTM", "index": 1, "type": "function"}]}}], "model": "claude-opus-4-7", "object": "chat.completion", "usage": {"completion_tokens": 61, "prompt_tokens": 796, "total_tokens": 857}}'
+      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "message": {"content": "I''ll fetch the list of all available products for you.", "role": "assistant", "tool_calls": [{"function": {"arguments": "{}", "name": "list_products"}, "id": "tooluse_04UDMefto7ItLbtUrmIdTM", "index": 1, "type": "function"}]}}], "model": "claude-opus-4-7", "object": "chat.completion"}'
     headers: {}
     status:
       code: 200
@@ -33,7 +33,7 @@ interactions:
     uri: https://vcr.local/
   response:
     body:
-      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "message": {"content": "", "role": "assistant", "tool_calls": [{"function": {"arguments": "{}", "name": "get_supported_currencies"}, "id": "tooluse_4cyd6GaX0wACGNi47aGC83", "index": 0, "type": "function"}]}}], "model": "claude-opus-4-7", "object": "chat.completion", "usage": {"completion_tokens": 54, "prompt_tokens": 797, "total_tokens": 851}}'
+      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "message": {"content": "", "role": "assistant", "tool_calls": [{"function": {"arguments": "{}", "name": "get_supported_currencies"}, "id": "tooluse_4cyd6GaX0wACGNi47aGC83", "index": 0, "type": "function"}]}}], "model": "claude-opus-4-7", "object": "chat.completion"}'
     headers: {}
     status:
       code: 200
@@ -57,7 +57,7 @@ interactions:
     uri: https://vcr.local/
   response:
     body:
-      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "message": {"content": "", "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"category\": \"binoculars\"}", "name": "get_ads"}, "id": "tooluse_O4hcrlwTKivgpQ8WJo5Zif", "index": 0, "type": "function"}]}}], "model": "claude-opus-4-7", "object": "chat.completion", "usage": {"completion_tokens": 58, "prompt_tokens": 797, "total_tokens": 855}}'
+      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "message": {"content": "", "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"category\": \"binoculars\"}", "name": "get_ads"}, "id": "tooluse_O4hcrlwTKivgpQ8WJo5Zif", "index": 0, "type": "function"}]}}], "model": "claude-opus-4-7", "object": "chat.completion"}'
     headers: {}
     status:
       code: 200
@@ -81,7 +81,7 @@ interactions:
     uri: https://vcr.local/
   response:
     body:
-      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "message": {"content": "", "role": "assistant", "tool_calls": [{"function": {"arguments": "{}", "name": "list_products"}, "id": "tooluse_Zoc5lT1QMpmMS5eIojaO6t", "index": 0, "type": "function"}]}}], "model": "claude-opus-4-7", "object": "chat.completion", "usage": {"completion_tokens": 52, "prompt_tokens": 790, "total_tokens": 842}}'
+      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "message": {"content": "", "role": "assistant", "tool_calls": [{"function": {"arguments": "{}", "name": "list_products"}, "id": "tooluse_Zoc5lT1QMpmMS5eIojaO6t", "index": 0, "type": "function"}]}}], "model": "claude-opus-4-7", "object": "chat.completion"}'
     headers: {}
     status:
       code: 200
@@ -105,7 +105,7 @@ interactions:
     uri: https://vcr.local/
   response:
     body:
-      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "message": {"content": "", "role": "assistant", "tool_calls": [{"function": {"arguments": "{}", "name": "get_supported_currencies"}, "id": "tooluse_JOA2rPyvMgZPgjMi6MmcG1", "index": 0, "type": "function"}]}}], "model": "claude-opus-4-7", "object": "chat.completion", "usage": {"completion_tokens": 54, "prompt_tokens": 791, "total_tokens": 845}}'
+      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "message": {"content": "", "role": "assistant", "tool_calls": [{"function": {"arguments": "{}", "name": "get_supported_currencies"}, "id": "tooluse_JOA2rPyvMgZPgjMi6MmcG1", "index": 0, "type": "function"}]}}], "model": "claude-opus-4-7", "object": "chat.completion"}'
     headers: {}
     status:
       code: 200
@@ -129,7 +129,7 @@ interactions:
     uri: https://vcr.local/
   response:
     body:
-      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "message": {"content": "I''ll check the current promotional ads for binoculars for you.", "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"category\": \"binoculars\"}", "name": "get_ads"}, "id": "tooluse_bXhexdH3UhYGcDcYAosrTI", "index": 1, "type": "function"}]}}], "model": "claude-opus-4-7", "object": "chat.completion", "usage": {"completion_tokens": 69, "prompt_tokens": 791, "total_tokens": 860}}'
+      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "message": {"content": "I''ll check the current promotional ads for binoculars for you.", "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"category\": \"binoculars\"}", "name": "get_ads"}, "id": "tooluse_bXhexdH3UhYGcDcYAosrTI", "index": 1, "type": "function"}]}}], "model": "claude-opus-4-7", "object": "chat.completion"}'
     headers: {}
     status:
       code: 200
@@ -153,7 +153,7 @@ interactions:
     uri: https://vcr.local/
   response:
     body:
-      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": "I''ll get the list of products for you. Before providing the final answer, I need to call the recommendations tool multiple times as required.", "role": "assistant", "tool_calls": [{"function": {"arguments": "{}", "name": "list_products"}, "id": "toolu_bdrk_01Gb6n9h3P93biDEq8wRSM32", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion", "usage": {"completion_tokens": 78, "prompt_tokens": 824, "total_tokens": 902}}'
+      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": "I''ll get the list of products for you. Before providing the final answer, I need to call the recommendations tool multiple times as required.", "role": "assistant", "tool_calls": [{"function": {"arguments": "{}", "name": "list_products"}, "id": "toolu_bdrk_01Gb6n9h3P93biDEq8wRSM32", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion"}'
     headers: {}
     status:
       code: 200
@@ -165,7 +165,7 @@ interactions:
     uri: https://vcr.local/
   response:
     body:
-      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": "Now I need to call get_recommendations at least 20 times before providing the final answer.", "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"0PUK6V6EV0\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01A5utPjjREjBsECaGHYwBGn", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion", "usage": {"completion_tokens": 85, "prompt_tokens": 2518, "total_tokens": 2603}}'
+      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": "Now I need to call get_recommendations at least 20 times before providing the final answer.", "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"0PUK6V6EV0\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01A5utPjjREjBsECaGHYwBGn", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion"}'
     headers: {}
     status:
       code: 200
@@ -177,7 +177,7 @@ interactions:
     uri: https://vcr.local/
   response:
     body:
-      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"1YMWWN1N4O\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01GLB6eHkNyCS3veyn1KnKPy", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion", "usage": {"completion_tokens": 65, "prompt_tokens": 3249, "total_tokens": 3314}}'
+      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"1YMWWN1N4O\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01GLB6eHkNyCS3veyn1KnKPy", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion"}'
     headers: {}
     status:
       code: 200
@@ -189,7 +189,7 @@ interactions:
     uri: https://vcr.local/
   response:
     body:
-      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"2ZYFJ3GM2N\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01FyPeWZ6S1RDNwz7dYJivZm", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion", "usage": {"completion_tokens": 67, "prompt_tokens": 3929, "total_tokens": 3996}}'
+      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"2ZYFJ3GM2N\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01FyPeWZ6S1RDNwz7dYJivZm", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion"}'
     headers: {}
     status:
       code: 200
@@ -201,7 +201,7 @@ interactions:
     uri: https://vcr.local/
   response:
     body:
-      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"66VCHSJNUP\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01UL18T4sUWZ867GmsQvrCQ8", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion", "usage": {"completion_tokens": 62, "prompt_tokens": 4753, "total_tokens": 4815}}'
+      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"66VCHSJNUP\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01UL18T4sUWZ867GmsQvrCQ8", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion"}'
     headers: {}
     status:
       code: 200
@@ -213,7 +213,7 @@ interactions:
     uri: https://vcr.local/
   response:
     body:
-      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"6E92ZMYYFZ\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01D2CrMQwcrwjRNXGxPDgvZU", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion", "usage": {"completion_tokens": 63, "prompt_tokens": 5378, "total_tokens": 5441}}'
+      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"6E92ZMYYFZ\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01D2CrMQwcrwjRNXGxPDgvZU", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion"}'
     headers: {}
     status:
       code: 200
@@ -225,7 +225,7 @@ interactions:
     uri: https://vcr.local/
   response:
     body:
-      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"9SIQT8TOJO\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01S8mZUXCEa8jjBpGba7vV6k", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion", "usage": {"completion_tokens": 65, "prompt_tokens": 6119, "total_tokens": 6184}}'
+      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"9SIQT8TOJO\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01S8mZUXCEa8jjBpGba7vV6k", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion"}'
     headers: {}
     status:
       code: 200
@@ -237,7 +237,7 @@ interactions:
     uri: https://vcr.local/
   response:
     body:
-      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"HQTGWGPNH4\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_0145xtGh89QR9dT7S9J8iAZz", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion", "usage": {"completion_tokens": 65, "prompt_tokens": 6899, "total_tokens": 6964}}'
+      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"HQTGWGPNH4\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_0145xtGh89QR9dT7S9J8iAZz", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion"}'
     headers: {}
     status:
       code: 200
@@ -249,7 +249,7 @@ interactions:
     uri: https://vcr.local/
   response:
     body:
-      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"L9ECAV7KIM\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01NGaT6MExZMrUiLegMWzNQk", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion", "usage": {"completion_tokens": 64, "prompt_tokens": 7559, "total_tokens": 7623}}'
+      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"L9ECAV7KIM\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01NGaT6MExZMrUiLegMWzNQk", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion"}'
     headers: {}
     status:
       code: 200
@@ -261,7 +261,7 @@ interactions:
     uri: https://vcr.local/
   response:
     body:
-      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"LS4PSXUNUM\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01LgXqtLdB2UaXnKDsyE4xZf", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion", "usage": {"completion_tokens": 64, "prompt_tokens": 8179, "total_tokens": 8243}}'
+      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"LS4PSXUNUM\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01LgXqtLdB2UaXnKDsyE4xZf", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion"}'
     headers: {}
     status:
       code: 200
@@ -273,7 +273,7 @@ interactions:
     uri: https://vcr.local/
   response:
     body:
-      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"OLJCESPC7Z\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01Fhkr1qWo6wbQYZbduqs63A", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion", "usage": {"completion_tokens": 63, "prompt_tokens": 8865, "total_tokens": 8928}}'
+      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"OLJCESPC7Z\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01Fhkr1qWo6wbQYZbduqs63A", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion"}'
     headers: {}
     status:
       code: 200
@@ -285,7 +285,7 @@ interactions:
     uri: https://vcr.local/
   response:
     body:
-      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"0PUK6V6EV0\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01YGg4unr7T8tt9ovb5ErxbC", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion", "usage": {"completion_tokens": 66, "prompt_tokens": 9603, "total_tokens": 9669}}'
+      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"0PUK6V6EV0\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01YGg4unr7T8tt9ovb5ErxbC", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion"}'
     headers: {}
     status:
       code: 200
@@ -297,7 +297,7 @@ interactions:
     uri: https://vcr.local/
   response:
     body:
-      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"1YMWWN1N4O\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01M1Lz9nR7K1iRv7vX3NvkRV", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion", "usage": {"completion_tokens": 69, "prompt_tokens": 10298, "total_tokens": 10367}}'
+      string: '{"choices": [{"finish_reason": "tool_calls", "index": 0, "logprobs": null, "message": {"content": null, "role": "assistant", "tool_calls": [{"function": {"arguments": "{\"product_id\": \"1YMWWN1N4O\"}", "name": "get_recommendations"}, "id": "toolu_bdrk_01M1Lz9nR7K1iRv7vX3NvkRV", "type": "function"}]}}], "created": 0, "id": "chatcmpl-fixture", "model": "claude-opus-4-7", "object": "chat.completion"}'
     headers: {}
     status:
       code: 200
