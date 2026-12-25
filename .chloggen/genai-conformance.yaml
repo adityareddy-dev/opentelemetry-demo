@@ -17,4 +17,5 @@ issues: [4446, 4502]
 subtext: |-
   The new GenAI Conformance workflow runs the agent on its recorded model
   answers, with MCP off and on, through the OpenTelemetry GenAI conformance
-  suite. Findings are informational and never fail the workflow.
+  suite. It also shows which spans, metrics and attributes are recorded more or
+  less often. Findings are informational and never fail the workflow.

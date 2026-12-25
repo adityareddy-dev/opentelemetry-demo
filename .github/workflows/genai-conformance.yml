@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 name: GenAI Conformance
 
-# Shows what a pull request changes in the findings of the GenAI conformance
-# suite. Findings never fail this workflow. It fails when the run itself breaks.
+# Shows what a pull request changes in the telemetry of the agent and the MCP
+# server, and in what the GenAI conformance suite finds in it. Findings never
+# fail this workflow. It fails when the run itself breaks.
 on:
   pull_request:
     branches: [main]
@@ -27,6 +28,8 @@ jobs:
     name: Compare findings
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      OTEL_CONFORMANCE_SCENARIO_TIMEOUT: 300  # seconds, so the log names a run that hangs
     defaults:
       run:
         shell: bash  # sets pipefail
@@ -58,11 +61,6 @@ jobs:
         run: bash .github/scripts/install-weaver.sh
 
       # grep keeps the raw findings out of the log. The last step lists each one once.
-      - name: Run on the pull request
-        run: |
-          uv run --locked --project suite/tools/gen-ai/runner \
-            otel-conformance test/genai-conformance --report-only | grep -Ev "Violations:$|^  - \[|^'$"
-
       - name: Run on the base
         run: |
           git worktree add base HEAD^1
@@ -71,7 +69,15 @@ jobs:
           uv run --locked --project suite/tools/gen-ai/runner \
             otel-conformance base/test/genai-conformance --report-only | grep -Ev "Violations:$|^  - \[|^'$"
 
+      # The last two steps also follow a failed run, to show what is missing.
+      - name: Run on the pull request
+        if: ${{ !cancelled() }}
+        run: |
+          uv run --locked --project suite/tools/gen-ai/runner \
+            otel-conformance test/genai-conformance --report-only | grep -Ev "Violations:$|^  - \[|^'$"
+
       - name: Compare
+        if: ${{ !cancelled() }}
         run: |
           python3 test/genai-conformance/compare.py base/test/genai-conformance test/genai-conformance \
             | tee "$GITHUB_STEP_SUMMARY"

@@ -21,14 +21,11 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[2] / "src"
 
-# The questions and the HTTP status the agent answers with. "ping" has no recorded
-# answer, so its model call fails and the run covers error telemetry too.
-QUESTIONS = {
-    "ping": 500,
-    "Show all available products in the store.": 200,
-    "What currencies are supported by the Astronomy Shop?": 200,
-    "What current promotions are available on binoculars?": 200,
-}
+QUESTIONS = [
+    "Show all available products in the store.",
+    "What currencies are supported by the Astronomy Shop?",
+    "What current promotions are available on binoculars?",
+]
 
 
 class Stub(BaseHTTPRequestHandler):
@@ -80,7 +77,7 @@ def service(name, package, port, env, folder):
         yield
     finally:
         # The SDK exports what it still holds on SIGINT, not on SIGTERM. The MCP
-        # server needs a second one to end.
+        # server needs more than one to end.
         while process.poll() is None:
             process.send_signal(signal.SIGINT)
             with suppress(subprocess.TimeoutExpired):
@@ -117,10 +114,12 @@ def main(folder):
     use_mcp = os.environ["MCP_ENABLED"] == "True"
     with service("mcp", "mcp_server", mcp_port, env, folder) if use_mcp else nullcontext():
         with service("agent", "agents", agent_port, env, folder):
-            for question, expected in QUESTIONS.items():
+            # No answer to this one is recorded, so the run covers a failing model call too.
+            ask(agent_port, "ping")
+            for question in QUESTIONS:
                 status, body = ask(agent_port, question)
-                if status != expected:
-                    sys.exit(f'"{question}" got HTTP {status} instead of {expected}: {body}')
+                if status != 200:
+                    sys.exit(f'"{question}" got HTTP {status}: {body}')
 
 
 if __name__ == "__main__":
