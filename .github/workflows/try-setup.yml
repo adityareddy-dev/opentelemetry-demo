@@ -1,0 +1,32 @@
+name: Try the setup action
+on:
+  push:
+    branches: [trial-setup-action]
+permissions:
+  contents: read
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Python before
+        run: command -v python; python --version
+      - uses: adityareddy-dev/semantic-conventions-conformance/.github/actions/setup-conformance@b278c6f60026c8c1da85dff50c78d9edf7a737e6
+        id: conformance
+        with:
+          runner: gen-ai
+      - name: Python after
+        run: command -v python; python --version; command -v otel-conformance; cat "$(command -v otel-conformance)"
+      - name: Own directory
+        run: |
+          otel-conformance test/setup-trial --report-only
+          cat test/setup-trial/data.json
+      - name: One of the suite's scenarios
+        run: |
+          d="${{ steps.conformance.outputs.path }}/scenarios/gen-ai/python/openai/openllmetry"
+          cp "$d/data.json" before.json
+          otel-conformance "$d" --report-only
+          diff before.json "$d/data.json" && echo "same data as published"

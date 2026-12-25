@@ -1,0 +1,13 @@
+[project]
+name = "setup-trial"
+version = "0"
+requires-python = ">=3.12"
+dependencies = [
+  "openai",
+  "opentelemetry-distro",
+  "opentelemetry-exporter-otlp-proto-grpc",
+  "opentelemetry-instrumentation-genai-openai",
+]
+
+[tool.uv]
+prerelease = "allow"

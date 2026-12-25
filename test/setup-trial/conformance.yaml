@@ -1,0 +1,14 @@
+runner: genai-conformance
+instrumented_library: openai
+instrumentation_library: opentelemetry-instrumentation-genai-openai
+
+server:
+  run: genai-mock-server --port ${PORT}
+
+env:
+  OPENAI_BASE_URL: ${MOCK_SERVER_URL}/v1
+  OPENAI_API_KEY: test
+
+scenarios:
+  chat:
+    run: uv run --project . opentelemetry-instrument python chat.py
