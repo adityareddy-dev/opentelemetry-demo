@@ -1,0 +1,41 @@
+# Copyright The OpenTelemetry Authors
+# SPDX-License-Identifier: Apache-2.0
+
+runner: genai-conformance
+instrumented_library: langchain
+instrumentation_library: traceloop-sdk
+otlp_protocol: http/protobuf
+
+env:
+  TRACELOOP_BASE_URL: ${OTEL_EXPORTER_OTLP_ENDPOINT}
+  TRACELOOP_TELEMETRY: "false"  # no usage data to Traceloop
+  LLM_MODEL: claude-opus-4-7
+  USE_VCR: "True"
+  FASTMCP_CHECK_FOR_UPDATES: "off"  # no request to PyPI at startup
+
+# The run fails when a count differs, so a lost capture is noticed. The entries
+# with only a kind allow all other spans.
+scenarios:
+  mcp_off:
+    run: python3 scenario.py
+    env:
+      MCP_ENABLED: "False"
+    spans:
+      - match: {attributes: {gen_ai.operation.name: chat}}
+        expect: {count: 7}
+      - match: {kind: client}
+      - match: {kind: internal}
+      - match: {kind: server}
+
+  mcp_on:
+    run: python3 scenario.py
+    env:
+      MCP_ENABLED: "True"
+    spans:
+      - match: {attributes: {gen_ai.operation.name: chat}}
+        expect: {count: 7}
+      - match: {attributes: {mcp.method.name: tools/call}, kind: server}
+        expect: {count: 3}
+      - match: {kind: client}
+      - match: {kind: internal}
+      - match: {kind: server}
