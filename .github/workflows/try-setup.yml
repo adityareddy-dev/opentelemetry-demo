@@ -12,14 +12,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Python before
-        run: command -v python; python --version
-      - uses: adityareddy-dev/semantic-conventions-conformance/.github/actions/setup-conformance@b278c6f60026c8c1da85dff50c78d9edf7a737e6
+      - uses: adityareddy-dev/semantic-conventions-conformance/.github/actions/setup-conformance@e36a291581b97ae8f205a21d0efa3138eff851d3
         id: conformance
         with:
-          runner: gen-ai
-      - name: Python after
-        run: command -v python; python --version; command -v otel-conformance; cat "$(command -v otel-conformance)"
+          domain: gen-ai
       - name: Own directory
         run: |
           otel-conformance test/setup-trial --report-only
@@ -30,3 +26,93 @@ jobs:
           cp "$d/data.json" before.json
           otel-conformance "$d" --report-only
           diff before.json "$d/data.json" && echo "same data as published"
+
+  # A second domain, and a job that brings its own uv.
+  two-domains:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: env | sort > before.txt; uv --version; command -v uv python
+      - uses: adityareddy-dev/semantic-conventions-conformance/.github/actions/setup-conformance@e36a291581b97ae8f205a21d0efa3138eff851d3
+        with:
+          domain: gen-ai
+      - uses: adityareddy-dev/semantic-conventions-conformance/.github/actions/setup-conformance@e36a291581b97ae8f205a21d0efa3138eff851d3
+        id: conformance
+        with:
+          domain: http
+      - run: env | sort > after.txt; uv --version; command -v uv python; diff before.txt after.txt || true
+      - name: One scenario of each domain
+        run: |
+          for s in gen-ai/js/openai/opentelemetry-openai http/python/flask/opentelemetry-flask/server; do
+            d="${{ steps.conformance.outputs.path }}/scenarios/$s"
+            cp "$d/data.json" before.json
+            otel-conformance "$d" --report-only
+            diff before.json "$d/data.json" && echo "same data as published: $s"
+          done
+
+  language:
+    name: ${{ matrix.language }} (${{ matrix.domain }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {language: js, domain: browser, directory: browser/js/chrome/opentelemetry-browser-instrumentation}
+          - {language: js, domain: http, directory: http/js/express/opentelemetry-express/server}
+          - {language: go, domain: http, directory: http/go/echo/echo-otel/server}
+          - {language: obi, domain: http, directory: http/go/echo/obi/server}
+          - {language: java, domain: rpc, directory: rpc/java/armeria-grpc/opentelemetry-javaagent/client}
+          - {language: java, domain: database, directory: database/java/clickhouse/client-v2/opentelemetry-javaagent}
+          - {language: dotnet, domain: http, directory: http/dotnet/httpclient/opentelemetry-http/client}
+          - {language: ruby, domain: http, directory: http/ruby/rack/opentelemetry-instrumentation-rack/server}
+          - {language: php, domain: http, directory: http/php/curl/opentelemetry-curl/client}
+          - {language: rust, domain: http, directory: http/rust/awc/opentelemetry-actix-web/client}
+    steps:
+      - uses: adityareddy-dev/semantic-conventions-conformance/.github/actions/setup-conformance@e36a291581b97ae8f205a21d0efa3138eff851d3
+        id: conformance
+        with:
+          domain: ${{ matrix.domain }}
+      - if: matrix.language == 'java'
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: "25"
+      - if: matrix.language == 'js'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "26.13.0"
+      - if: matrix.language == 'dotnet'
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "11.0.x"
+      - if: matrix.language == 'ruby'
+        uses: ruby/setup-ruby@de492cf36cbab201753d720ce4f4e336cd688c94 # v1.336.0
+        with:
+          ruby-version: "4.0.9"
+      - if: matrix.language == 'php'
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.4"
+          extensions: curl, intl, opentelemetry, grpc, protobuf, pdo_sqlite
+          coverage: none
+          tools: composer:2.9.8
+      - if: matrix.language == 'go' || matrix.language == 'obi'
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: stable
+          cache: false
+      - name: The suite's scenario
+        env:
+          DIRECTORY: ${{ steps.conformance.outputs.path }}/scenarios/${{ matrix.directory }}
+        run: |
+          cp "$DIRECTORY/data.json" before.json
+          otel-conformance "$DIRECTORY" --report-only
+          diff before.json "$DIRECTORY/data.json" && echo "same data as published"
